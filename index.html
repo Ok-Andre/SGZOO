@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoológico - Sistema de Gestión</title>
+    <link rel="stylesheet" href="CSS/styles.css">
+    <!-- SweetAlert2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐘 Sistema de Gestión del Zoológico</h1>
+            <p>Administra especies, animales, hábitats y dietas</p>
+        </header>
+
+        <!-- Botones de navegación principal -->
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="mostrarSeccion('especies')">📋 Especies</button>
+            <button class="nav-btn" onclick="mostrarSeccion('animales')">🐾 Animales</button>
+            <button class="nav-btn" onclick="mostrarSeccion('habitats')">🏞️ Hábitats</button>
+            <button class="nav-btn" onclick="mostrarSeccion('dietas')">🍽️ Dietas</button>
+            <button class="nav-btn" onclick="mostrarSeccion('alertas')">⚠️ Alertas Médicas</button>
+            <button class="nav-btn" onclick="mostrarSeccion('dashboard')">📊 Dashboard</button>
+        </div>
+
+        <!-- SECCIÓN ESPECIES -->
+        <div id="seccionEspecies" class="seccion active">
+            <div class="section-header">
+                <h2>📋 Gestión de Especies</h2>
+                <button class="btn-primary" onclick="abrirModalEspecie()">➕ Nueva Especie</button>
+            </div>
+            
+            <div class="filters">
+                <input type="text" id="searchEspecie" placeholder="🔍 Buscar especie..." onkeyup="filtrarEspecies()">
+                <select id="filtroClase" onchange="filtrarEspecies()">
+                    <option value="">Todas las clases</option>
+                </select>
+            </div>
+            
+            <div class="species-grid" id="speciesGrid">
+                <div class="loading">Cargando especies...</div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN ANIMALES -->
+        <div id="seccionAnimales" class="seccion">
+            <div class="section-header">
+                <h2>🐾 Gestión de Animales</h2>
+                <button class="btn-primary" onclick="abrirModalAnimal()">➕ Nuevo Animal</button>
+            </div>
+            
+            <div class="filters">
+                <input type="text" id="searchAnimal" placeholder="🔍 Buscar animal..." onkeyup="filtrarAnimales()">
+                <select id="filtroEspecieAnimal" onchange="filtrarAnimales()">
+                    <option value="">Todas las especies</option>
+                </select>
+                <select id="filtroSalud" onchange="filtrarAnimales()">
+                    <option value="">Todos los estados</option>
+                    <option value="Excelente">Excelente</option>
+                    <option value="Bueno">Bueno</option>
+                    <option value="Regular">Regular</option>
+                    <option value="En observación">En observación</option>
+                    <option value="Crítico">Crítico</option>
+                </select>
+            </div>
+            
+            <div class="animals-grid" id="animalsGrid">
+                <div class="loading">Cargando animales...</div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN HÁBITATS -->
+        <div id="seccionHabitats" class="seccion">
+            <div class="section-header">
+                <h2>🏞️ Gestión de Hábitats</h2>
+                <button class="btn-primary" onclick="abrirModalHabitat()">➕ Nuevo Hábitat</button>
+            </div>
+            <div class="habitats-grid" id="habitatsGrid">
+                <div class="loading">Cargando hábitats...</div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DIETAS -->
+        <div id="seccionDietas" class="seccion">
+            <div class="section-header">
+                <h2>🍽️ Gestión de Dietas</h2>
+                <button class="btn-primary" onclick="abrirModalDieta()">➕ Nueva Dieta</button>
+            </div>
+            <div class="dietas-grid" id="dietasGrid">
+                <div class="loading">Cargando dietas...</div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN ALERTAS MÉDICAS -->
+        <div id="seccionAlertas" class="seccion">
+            <div class="section-header">
+                <h2>⚠️ Alertas Médicas</h2>
+                <button class="btn-danger" onclick="cargarAnimalesObservacion()">🐾 Animales en Observación</button>
+            </div>
+            <div class="alertas-list" id="alertasGrid">
+                <div class="loading">Cargando alertas...</div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DASHBOARD -->
+        <div id="seccionDashboard" class="seccion">
+            <div class="section-header">
+                <h2>📊 Dashboard del Zoológico</h2>
+                <button class="btn-primary" onclick="actualizarDashboard()">🔄 Actualizar</button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalEspeciesDash">--</div>
+                    <div class="stat-label">Especies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalAnimalesDash">--</div>
+                    <div class="stat-label">Animales</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalClasesDash">--</div>
+                    <div class="stat-label">Clases</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalHabitatsDash">--</div>
+                    <div class="stat-label">Hábitats</div>
+                </div>
+            </div>
+            
+            <div class="dashboard-section">
+                <h3>🏞️ Ocupación de Ecosistemas</h3>
+                <div id="ocupacionEcosistemas"></div>
+            </div>
+            
+            <div class="dashboard-section">
+                <h3>🌳 Árbol Taxonómico</h3>
+                <div id="arbolTaxonomico"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="JS/validaciones.js"></script>
+    <script src="JS/app.js"></script>
+</body>
+</html>
